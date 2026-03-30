@@ -3,6 +3,11 @@
 
 A comprehensive, production-ready pipeline combining mechanistic epidemiological models (SEIR) and deep learning (LSTM) to forecast outbreak trajectories and detect global hotspots.
 
+### Dashboard Previews
+![Global Overview](assets/screenshot_overview.png)
+
+![Country Forecast](assets/screenshot_forecast.png)
+
 ## Architecture
 ```mermaid
 graph TD;
