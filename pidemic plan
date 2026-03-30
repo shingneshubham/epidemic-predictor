@@ -1,0 +1,38 @@
+# Epidemic Spread Prediction System - Task Checklist
+
+## Part 1 - Project Setup & Architecture
+- [/] Set up directory structure
+- [/] Create `requirements.txt`
+- [ ] Create `README.md`
+
+## Part 2 - Data Pipeline
+- [/] `src/data_loader.py` (Ingestion & Merging)
+- [/] `src/preprocessor.py` (Cleaning & Feature Engineering)
+- [ ] Test data pipeline and ensure `merged_covid.csv` is generated
+
+## Part 3 - Models
+- [ ] `src/models/sir_model.py` (Compartmental ODE Model)
+- [ ] `src/models/lstm_model.py` (Deep Learning Forecaster)
+- [ ] `src/models/prophet_model.py` (Time Series Forecaster)
+- [ ] `src/risk_scorer.py` (Outbreak Risk Scoring Engine)
+- [ ] `src/hotspot_detector.py` (Geospatial Clustering/Detection)
+
+## Part 4 - Dashboard
+- [ ] `dashboard/app.py` (Main Streamlit Entrypoint)
+- [ ] `dashboard/pages/overview.py` (Global KPI & Timeline)
+- [ ] `dashboard/pages/forecast.py` (Country-level Predictions)
+- [ ] `dashboard/pages/risk_map.py` (Choropleth Interactive Map)
+- [ ] `dashboard/pages/hotspot.py` (Hotspot Detection View)
+- [ ] `dashboard/components/charts.py` & `map_utils.py`
+
+## Part 5 - Notebooks & Reports
+- [ ] `notebooks/01_EDA.ipynb`
+- [ ] `notebooks/02_preprocessing.ipynb`
+- [ ] `notebooks/03_modeling.ipynb`
+- [ ] `notebooks/04_hotspot_analysis.ipynb`
+- [ ] `reports/insights.md`
+
+## Part 6 - Polish & Validation
+- [ ] Ensure scientific rationale comments are present
+- [ ] Test end-to-end UI interaction
+- [ ] Verify GitHub Actions CI workflow

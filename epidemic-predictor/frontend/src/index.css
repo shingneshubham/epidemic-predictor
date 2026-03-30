@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Space+Grotesk:wght@700&family=Manrope:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-high: #f1f5f9;
+  --color-primary: #3b82f6;      /* Vibrant blue */
+  --color-secondary: #8b5cf6;    /* Violet */
+  --color-tertiary: #f43f5e;     /* Rose */
+  --color-accent: #06b6d4;       /* Cyan */
+  --color-outline: #e2e8f0;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+
+  --font-outfit: "Outfit", sans-serif;
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: #fafafa;
+    color: #0f172a;
+    font-family: var(--font-outfit);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    /* Soft mesh gradient background */
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,0.03) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225,39%,30%,0.04) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339,49%,30%,0.04) 0, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+/* Premium true glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+}
+
+.glass-sidebar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
+  border-color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.glow-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

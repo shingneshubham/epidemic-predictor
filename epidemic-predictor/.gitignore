@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.venv/
+env/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Project Data (Prevent large CSVs/models from being pushed to Git)
+data/raw/*
+data/processed/*
+!data/processed/.gitkeep
+!data/raw/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+
+temp.json
