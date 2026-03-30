@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 import pandas as pd
 import numpy as np
+import math
 import os
 import sys
 from pathlib import Path
@@ -19,10 +20,22 @@ CORS(app)  # Enable CORS for all routes
 def safe_read_csv(filepath):
     if filepath.exists():
         df = pd.read_csv(filepath)
-        df = df.replace([np.inf, -np.inf], None)
-        df = df.where((pd.notnull(df)), None)
         return df
     return pd.DataFrame()
+
+def safe_float(val, default=0.0):
+    try:
+        f = float(val)
+        return default if math.isnan(f) else f
+    except (ValueError, TypeError):
+        return default
+
+def clean_records(records):
+    for row in records:
+        for k, v in row.items():
+            if isinstance(v, float) and math.isnan(v):
+                row[k] = None
+    return records
 
 @app.route("/", methods=["GET"])
 def read_root():
@@ -38,10 +51,10 @@ def get_kpis():
     latest_risk = risk_df[risk_df['date'] == latest_date]
     return jsonify({
         "date": latest_date,
-        "totalCases": float(latest_data['cumulative_cases'].sum() or 0),
-        "totalDeaths": float(latest_data['cumulative_deaths'].sum() or 0),
+        "totalCases": safe_float(latest_data['cumulative_cases'].sum()),
+        "totalDeaths": safe_float(latest_data['cumulative_deaths'].sum()),
         "activeCountries": int((latest_data['7day_rolling_avg'] > 0).sum()),
-        "avgR0": round(float(latest_risk['R_t'].mean() or 1.0), 2),
+        "avgR0": round(safe_float(latest_risk['R_t'].mean(), 1.0), 2),
         "criticalCountries": int((latest_risk['risk_level'] == 'CRITICAL').sum())
     })
 
@@ -50,12 +63,14 @@ def get_global_timeline():
     df = safe_read_csv(PROCESSED_DATA_DIR / "merged_covid.csv")
     if df.empty: return jsonify([])
     daily = df.groupby('date')[['cumulative_cases', 'daily_new_cases']].sum().reset_index()
-    return jsonify(daily.tail(365).to_dict(orient="records"))
+    return jsonify(clean_records(daily.tail(365).to_dict(orient="records")))
 
 @app.route("/api/countries", methods=["GET"])
 def get_countries():
     df = safe_read_csv(PROCESSED_DATA_DIR / "merged_covid.csv")
-    return jsonify(sorted(df['country'].unique().tolist()) if not df.empty else [])
+    if df.empty: return jsonify([])
+    countries = [c for c in df['country'].unique() if pd.notnull(c)]
+    return jsonify(sorted(countries))
 
 @app.route("/api/forecast/<country>", methods=["GET"])
 def get_forecast(country):
@@ -82,7 +97,7 @@ def get_forecast(country):
     })
     
     result = pd.concat([history, forecasts], ignore_index=True)
-    return jsonify(result.to_dict(orient="records"))
+    return jsonify(clean_records(result.to_dict(orient="records")))
 
 @app.route("/api/map/risk", methods=["GET"])
 def get_risk_map():
